@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career profile studio</title>
+<meta name="claude:search" content="A career content generator for students. You enter skills, academic interests and a career goal, and it writes a professional summary, a skill-gap report, a learning plan and interview preparation from one shared profile, then checks that all four agree. Clean black, white and red layout with a form on the left and tabbed results on the right. Also known as a resume summary builder, career coach or skills gap analyser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5f5f5f,#a7a7a7);--line:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f3f3f3,#181818);--red:#e4002b;--ok:light-dark(#0b7a3b,#4fd18b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-top:10px solid var(--red)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+header p{margin:0;max-width:52ch;color:var(--mut)}
+main .wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:14px;border-top:3px solid var(--ink);padding-top:16px}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}
+label small{font-weight:400;color:var(--mut);font-size:13px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:4px;padding:10px 12px;min-height:44px;width:100%}
+textarea{resize:vertical;min-height:84px}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:4px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.5;cursor:wait}
+#status{font-size:14px;color:var(--mut);min-height:1.5em;margin:0}
+#status.err{color:var(--red)}
+.out{border-top:3px solid var(--ink)}
+.tabs{display:flex;overflow-x:auto;gap:0;border-bottom:1.5px solid var(--line)}
+.tabs button{border:0;border-bottom:4px solid transparent;border-radius:0;background:none;padding:0 14px;flex:none;color:var(--mut)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.tabs .badge{display:inline-block;margin-left:6px;font-size:13px;padding:0 7px;border-radius:10px;background:var(--soft);color:var(--ink)}
+.pane{padding-top:22px}
+.pane[hidden]{display:none}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between;padding:14px 0 0}
+.meta h2{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.1;font-stretch:112%}
+.meta span{color:var(--mut);font-size:14px}
+h3{font-size:19px;margin:22px 0 8px;font-stretch:108%}
+.pane p{max-width:70ch}
+.lead{font-size:19px;line-height:1.5}
+ul.plain{padding-left:1.1em;margin:8px 0}
+ul.plain li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1.5px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px}
+.chip b{color:var(--red)}
+.gap{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.gap .nm{font-weight:700}
+.gap .why{grid-column:2/4;color:var(--mut);font-size:14px}
+.bar{position:relative;height:14px;background:var(--soft);border-radius:2px}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:2px}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--red)}
+.pri-h{color:var(--red);font-weight:700;font-size:14px}
+.pri-m,.pri-l{color:var(--mut);font-size:14px;font-weight:600}
+@media(max-width:560px){.gap{grid-template-columns:minmax(0,1fr) auto}.gap .bar{grid-column:1/3;grid-row:2}.gap .why{grid-column:1/3}}
+.legend{font-size:13px;color:var(--mut);display:flex;gap:16px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:10px;background:var(--ink);vertical-align:middle;margin-right:5px}
+.legend u{display:inline-block;width:3px;height:14px;background:var(--red);vertical-align:middle;margin-right:5px}
+.step{display:grid;grid-template-columns:minmax(0,88px) minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step .wk{font-weight:800;font-size:22px;font-stretch:112%;line-height:1.1}
+.step .wk small{display:block;font-size:13px;font-weight:500;color:var(--mut);font-stretch:100%}
+.step .t{font-weight:700}
+.step .o{color:var(--mut);font-size:15px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:3px;padding:0 6px;margin-left:6px;color:var(--mut);font-weight:500}
+.q{padding:12px 0;border-bottom:1px solid var(--line)}
+.q .t{font-weight:700}
+.q .h{color:var(--mut);font-size:15px;margin-top:3px}
+.check{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.check .ic{font-weight:800;font-size:18px;line-height:1.4}
+.check.pass .ic{color:var(--ok)}.check.fail .ic{color:var(--red)}
+.check .d{color:var(--mut);font-size:14px}
+.score{font-size:clamp(48px,7vw,84px);font-weight:800;font-stretch:112%;line-height:1}
+.empty{color:var(--mut);padding:30px 0}
+.note{font-size:13px;color:var(--mut)}
+pre{background:var(--soft);padding:14px;border-radius:4px;white-space:pre-wrap;font-size:13px;max-height:340px;overflow:auto}
+footer{border-top:1.5px solid var(--line);color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.pane{animation:f .18s ease-out}@keyframes f{from{opacity:.4}to{opacity:1}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Career profile studio</h1>
+    <p>Enter a student's skills, interests and goal. One shared profile drives the summary, skill-gap report, learning plan and interview prep, then a checker confirms all four agree.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <section>
+      <form id="f" autocomplete="off">
+        <div class="row2">
+          <label>Name<input id="name" value="Aisha Khan"></label>
+          <label>Year / degree<input id="degree" value="3rd year B.Tech, Computer Science"></label>
+        </div>
+        <label>Skills and level
+          <small>One per line or comma separated. Add a level 1 to 5, like "Python 4". No level means 3.</small>
+          <textarea id="skills" rows="5">Python 4
+SQL 2
+Excel 4
+Statistics 3
+Communication 4
+Git 2</textarea>
+        </label>
+        <label>Academic interests<textarea id="interests" rows="2">Data mining, probability, sports analytics</textarea></label>
+        <label>Target role
+          <select id="role"></select>
+        </label>
+        <label>Career goal in their words<textarea id="goal" rows="2">Land a data analyst internship next summer and grow into a data scientist role.</textarea></label>
+        <label>Projects or experience <small>Optional, used as evidence in the summary.</small><textarea id="exp" rows="3">Built a cricket stats dashboard in Python. Teaching assistant for intro statistics.</textarea></label>
+        <div class="row2">
+          <label>Hours per week to learn<input id="hours" type="number" min="1" max="60" value="8"></label>
+          <label>Weeks until target<input id="weeks" type="number" min="2" max="104" value="16"></label>
+        </div>
+        <div class="btns">
+          <button class="pri" id="ai" type="submit">Generate with Claude</button>
+          <button id="quick" type="button">Quick draft (offline)</button>
+        </div>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="out" aria-live="polite">
+      <div class="meta"><h2 id="who">Profile</h2><span id="mode"></span></div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div id="panes"></div>
+      <div class="btns" style="margin-top:22px">
+        <button id="copy" type="button">Copy all as Markdown</button>
+        <button id="json" type="button">Show profile JSON</button>
+      </div>
+      <pre id="raw" hidden></pre>
+    </section>
+  </div>
+</main>
+
+<footer class="band"><div class="wrap">The opening profile is sample data. Generated content is a starting point for a student and a mentor to review, not a guarantee of any outcome.</div></footer>
+
+<script>
+{
+/* ---------- Role knowledge base: required skill levels (1-5) ---------- */
+const ROLES = {
+  "Data Analyst": {Excel:4, SQL:4, Python:3, Statistics:4, "Data visualization":4, "Power BI or Tableau":3, Communication:4},
+  "Data Scientist": {Python:4, Statistics:4, "Machine learning":4, SQL:3, "Data visualization":3, Git:3, Communication:3},
+  "Software Engineer": {"Data structures and algorithms":4, Python:3, JavaScript:3, Git:4, "System design":3, Testing:3, SQL:3},
+  "Machine Learning Engineer": {Python:5, "Machine learning":4, "Deep learning":3, "MLOps":3, "Cloud basics":3, Git:4, Statistics:3},
+  "Web Developer": {HTML:4, CSS:4, JavaScript:4, React:3, Git:3, "REST APIs":3, Testing:2},
+  "Cloud / DevOps Engineer": {Linux:4, "Cloud basics":4, Docker:4, "CI/CD":3, Networking:3, Python:3, Git:4},
+  "Cybersecurity Analyst": {Networking:4, Linux:4, "Security fundamentals":4, Python:3, "SIEM tools":3, "Incident response":3, Communication:3},
+  "UX Designer": {"User research":4, Figma:4, Prototyping:4, "Interaction design":4, "Visual design":3, Communication:4},
+  "Product Manager": {Communication:5, "Product strategy":4, "User research":3, "Data analysis":3, Prioritization:4, "Stakeholder management":4},
+  "Digital Marketer": {SEO:4, "Content writing":4, "Social media":4, Analytics:4, "Paid ads":3, Communication:4}
+};
+const ALIAS = {"ml":"Machine learning","dl":"Deep learning","dsa":"Data structures and algorithms","js":"JavaScript","powerbi":"Power BI or Tableau","power bi":"Power BI or Tableau","tableau":"Power BI or Tableau","stats":"Statistics","aws":"Cloud basics","azure":"Cloud basics","gcp":"Cloud basics","viz":"Data visualization","data viz":"Data visualization","matplotlib":"Data visualization","google analytics":"Analytics","ci":"CI/CD","github":"Git","reactjs":"React","k8s":"Docker"};
+const PROJ = {
+  SQL:"Answer 15 business questions on a public sales dataset with joins, window functions and CTEs",
+  "Data visualization":"Rebuild one dashboard with clear titles, one story per chart and accessible colours",
+  "Power BI or Tableau":"Publish an interactive dashboard with filters and a one-page written insight",
+  Statistics:"Run and write up an A/B test analysis with confidence intervals",
+  Python:"Automate a data-cleaning pipeline with pandas and unit tests",
+  Git:"Keep every project in a public repository with branches, pull requests and a README",
+  "Machine learning":"Train, tune and compare three models on one dataset and explain the trade-offs",
+  "Data structures and algorithms":"Solve 60 graded problems across arrays, trees, graphs and dynamic programming",
+  JavaScript:"Build a small interactive web app with no framework",
+  Testing:"Add unit and integration tests to an existing project to 80% coverage",
+  "System design":"Write a design doc for a URL shortener covering scale, storage and caching",
+  Excel:"Build a model with lookups, pivot tables and a clear summary sheet",
+  Communication:"Present one project in five minutes to peers and collect feedback",
+  Docker:"Containerise a web app and run it with docker compose",
+  Linux:"Set up and harden a Linux server, scripting routine tasks in bash",
+  "Cloud basics":"Deploy a small app on a free cloud tier with storage and logging",
+  Figma:"Design a three-screen mobile flow with components and auto layout",
+  "User research":"Interview five users and synthesise findings into an affinity map"
+};
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s||"").toLowerCase().replace(/[^a-z0-9+#/ ]/g,"").replace(/\s+/g," ").trim();
+const canon = s => { const n = norm(s); if (ALIAS[n]) return ALIAS[n];
+  for (const r of Object.values(ROLES)) for (const k of Object.keys(r)) if (norm(k) === n) return k;
+  return String(s).trim().replace(/^\w/, c => c.toUpperCase()); };
+const sameSkill = (a,b) => norm(canon(a)) === norm(canon(b));
+
+function parseSkills(txt){
+  const out = [];
+  for (const part of txt.split(/[\n,;]+/)) {
+    const m = part.trim().match(/^(.*?)[\s:\-]*([1-5])?\s*$/);
+    if (!m || !m[1].trim()) continue;
+    const skill = canon(m[1]);
+    if (!out.some(o => sameSkill(o.skill, skill))) out.push({skill, level: m[2] ? +m[2] : 3});
+  }
+  return out;
+}
+function readForm(){
+  return {name:$("name").value.trim()||"Student", degree:$("degree").value.trim(), skills:parseSkills($("skills").value),
+    interests:$("interests").value.trim(), role:$("role").value, goal:$("goal").value.trim(), exp:$("exp").value.trim(),
+    hours:Math.max(1,+$("hours").value||6), weeks:Math.max(2,+$("weeks").value||12)};
+}
+
+/* ---------- Offline engine: builds the shared profile, then every format from it ---------- */
+function offline(inp){
+  const req = ROLES[inp.role];
+  const have = s => inp.skills.find(x => sameSkill(x.skill, s));
+  const gaps = Object.entries(req).map(([skill, need], i) => {
+    const cur = have(skill)?.level || 0, d = need - cur;
+    return {id:"g"+(i+1), skill, current:cur, required:need, priority: d>=3?"high":d===2?"medium":"low",
+      why: cur ? `At level ${cur}; ${inp.role} roles expect about ${need}.` : `Not listed yet; ${inp.role} roles expect about ${need}.`, d};
+  }).filter(g => g.d > 0).sort((a,b) => b.d - a.d).map(({d,...g}) => g);
+  const strengths = inp.skills.filter(s => s.level >= 3 && !gaps.some(g => sameSkill(g.skill, s.skill)))
+    .sort((a,b) => b.level - a.level).slice(0,5).map(s => ({skill:s.skill, level:s.level, evidence: req[s.skill] ? `Core skill for ${inp.role}` : "Transferable strength"}));
+  const top = strengths.slice(0,3).map(s => s.skill);
+  const firstName = inp.name.split(" ")[0];
+  const exps = inp.exp.split(/(?<=\.)\s+/).filter(Boolean);
+  const totalH = inp.hours * inp.weeks;
+  const weight = gaps.reduce((a,g) => a + (g.required - g.current), 0) || 1;
+  let wk = 1;
+  const learning = gaps.map(g => {
+    const start = Math.min(wk, inp.weeks);
+    const share = Math.max(1, Math.min(inp.weeks - start + 1, Math.round(inp.weeks * (g.required - g.current) / weight)));
+    wk = start + share;
+    return {gap_id:g.id, skill:g.skill, start_week:start, weeks:share,
+      steps:[
+        {title: g.current ? `Close the gap from level ${g.current} to ${g.required}` : `Learn the fundamentals of ${g.skill}`, type:"course", outcome:"Notes and exercises completed"},
+        {title: PROJ[g.skill] || `Build one small project that uses ${g.skill} for a ${inp.role} task`, type:"project", outcome:"Public repository or write-up"},
+        {title:`Explain your ${g.skill} project out loud in under two minutes`, type:"practice", outcome:"Ready for the matching interview question"}],
+      milestone:`Can show ${g.skill} at level ${g.required} with a portfolio piece`};
+  });
+  const summary = {
+    headline:`${inp.degree ? inp.degree.split(",")[0] + " student" : "Student"} aiming for a ${inp.role} role`,
+    paragraph:`${inp.name} is a ${inp.degree || "student"} preparing for a ${inp.role} role.${top.length ? ` Their strongest skills are ${listify(top)}` : ""}${inp.interests ? `, backed by academic interest in ${inp.interests.toLowerCase()}` : ""}. ${exps[0] ? exps[0].replace(/\.$/,"") + "." : ""} ${firstName} is now building ${gaps.length ? listify(gaps.slice(0,3).map(g=>g.skill)) : "deeper expertise"} to meet the goal: ${inp.goal || "a first role as " + inp.role}`.replace(/\s+/g," ").trim(),
+    bullets:[...strengths.slice(0,3).map(s => `${s.skill} at level ${s.level} of 5`), ...exps.slice(0,2)]
+  };
+  const interview = {
+    pitch:`I'm ${firstName}, a ${inp.degree ? inp.degree.split(",")[0] + " student" : "student"} focused on becoming a ${inp.role}. ${top[0] ? `My strongest skill is ${top[0]}` : "I learn quickly"}${exps[0] ? `, which I used when I ${exps[0].replace(/^I\s+/i,"").replace(/^\w/, c=>c.toLowerCase()).replace(/\.$/,"")}` : ""}. I'm currently strengthening ${gaps[0]?.skill || "my core skills"} through a structured plan.`,
+    technical:[
+      ...strengths.slice(0,2).map(s => ({q:`Walk me through how you used ${s.skill} in a real project.`, skill:s.skill, gap_id:null, tip:"Name the problem, your approach, a number that shows the result, and what you would change."})),
+      ...gaps.filter(g => g.priority !== "low").map(g => ({q:`How would you use ${g.skill} in a typical ${inp.role} task?`, skill:g.skill, gap_id:g.id, tip:`Answer with the project from your plan: "${(PROJ[g.skill]||"your "+g.skill+" project").split(" with ")[0]}".`}))],
+    behavioral:[
+      {q:"Tell me about a time you learned a new skill quickly.", tip:"Use one of your learning-plan milestones as the story.", star:"Situation, Task, Action, Result"},
+      {q:`Why do you want to be a ${inp.role}?`, tip: inp.interests ? `Tie it to your interest in ${inp.interests.split(",")[0].trim().toLowerCase()}.` : "Tie it to a project you enjoyed.", star:"Keep it to 60 seconds"},
+      {q:"Describe a time you explained something complex to a non-expert.", tip: exps[1] ? `Use: ${exps[1]}` : "Pick a group project or tutoring moment.", star:"Situation, Task, Action, Result"}]
+  };
+  return {name:inp.name, target_role:inp.role, goal:inp.goal, total_hours:totalH, strengths, gaps, summary, learning, interview};
+}
+function listify(a){ return a.length < 2 ? (a[0]||"") : a.slice(0,-1).join(", ") + " and " + a[a.length-1]; }
+
+/* ---------- Consistency checker: runs on every result, offline or AI ---------- */
+function checkProfile(p, inp){
+  const C = [];
+  const add = (ok, t, d) => C.push({ok, t, d});
+  const role = norm(p.target_role);
+  add(norm(p.summary?.headline + " " + p.summary?.paragraph).includes(role) && norm(p.interview?.pitch).includes(role),
+    "Same target role everywhere", `Summary and interview pitch both name "${p.target_role}".`);
+  add(norm(p.summary?.paragraph).includes(norm(p.name.split(" ")[0])), "Same student name", `Summary refers to ${p.name}.`);
+  const fake = (p.strengths||[]).filter(s => !inp.skills.some(k => sameSkill(k.skill, s.skill)));
+  add(!fake.length, "Strengths come only from the student's own skills", fake.length ? `Not in the input: ${fake.map(s=>s.skill).join(", ")}.` : "Every strength was entered by the student.");
+  const lvl = (p.strengths||[]).filter(s => { const k = inp.skills.find(k => sameSkill(k.skill, s.skill)); return k && k.level !== s.level; });
+  add(!lvl.length, "Skill levels match the input", lvl.length ? `Changed: ${lvl.map(s=>s.skill).join(", ")}.` : "No level was inflated or lowered.");
+  const both = (p.gaps||[]).filter(g => (p.strengths||[]).some(s => sameSkill(s.skill, g.skill)));
+  add(!both.length, "No skill is both a strength and a gap", both.length ? `Conflicts: ${both.map(g=>g.skill).join(", ")}.` : "Strengths and gaps do not overlap.");
+  const noPlan = (p.gaps||[]).filter(g => !(p.learning||[]).some(l => l.gap_id === g.id || sameSkill(l.skill, g.skill)));
+  add(!noPlan.length, "Every gap has a learning plan", noPlan.length ? `Missing: ${noPlan.map(g=>g.skill).join(", ")}.` : `${(p.gaps||[]).length} gaps, ${(p.learning||[]).length} plans.`);
+  const orphan = (p.learning||[]).filter(l => !(p.gaps||[]).some(g => g.id === l.gap_id || sameSkill(l.skill, g.skill)));
+  add(!orphan.length, "Learning plan teaches only reported gaps", orphan.length ? `Extra: ${orphan.map(l=>l.skill).join(", ")}.` : "Nothing in the plan is off-report.");
+  const hi = (p.gaps||[]).filter(g => g.priority === "high" || g.priority === "medium");
+  const noQ = hi.filter(g => !(p.interview?.technical||[]).some(q => q.gap_id === g.id || sameSkill(q.skill||"", g.skill)));
+  add(!noQ.length, "Interview prep covers high and medium gaps", noQ.length ? `No question for: ${noQ.map(g=>g.skill).join(", ")}.` : `${hi.length} priority gaps each have a question.`);
+  const end = Math.max(0, ...(p.learning||[]).map(l => (l.start_week||1) + (l.weeks||0) - 1));
+  add(end <= inp.weeks, "Plan fits the timeline", `Plan ends in week ${end} of ${inp.weeks}.`);
+  const sumGap = (p.gaps||[]).filter(g => (p.summary?.bullets||[]).some(b => norm(b).includes(norm(g.skill)) && /\b(expert|advanced|proficient|strong)\b/i.test(b)));
+  add(!sumGap.length, "Summary does not overclaim gap skills", sumGap.length ? `Overclaimed: ${sumGap.map(g=>g.skill).join(", ")}.` : "No gap skill is described as a strength.");
+  return C;
+}
+
+/* ---------- Claude engine ---------- */
+let sample = null;
+const SCHEMA = `{
+ "name": string, "target_role": string, "goal": string, "total_hours": number,
+ "strengths": [{"skill": string, "level": 1-5, "evidence": string}],
+ "gaps": [{"id": "g1", "skill": string, "current": 0-5, "required": 1-5, "priority": "high"|"medium"|"low", "why": string}],
+ "summary": {"headline": string, "paragraph": string, "bullets": [string]},
+ "learning": [{"gap_id": "g1", "skill": string, "start_week": number, "weeks": number,
+   "steps": [{"title": string, "type": "course"|"project"|"practice"|"certification", "outcome": string}], "milestone": string}],
+ "interview": {"pitch": string,
+   "technical": [{"q": string, "skill": string, "gap_id": "g1" or null, "tip": string}],
+   "behavioral": [{"q": string, "tip": string, "star": string}]}
+}`;
+function prompt(inp, fixes){
+  return `You are a career coach generating a personalised career profile for a student. Produce ONE shared profile that every format is built from, so the formats never contradict each other.
+
+STUDENT
+Name: ${inp.name}
+Year / degree: ${inp.degree}
+Skills (level 1-5): ${inp.skills.map(s => s.skill + " " + s.level).join("; ")}
+Academic interests: ${inp.interests}
+Target role: ${inp.role}
+Career goal: ${inp.goal}
+Projects / experience: ${inp.exp || "none given"}
+Time available: ${inp.hours} hours per week for ${inp.weeks} weeks
+Reference skill expectations for ${inp.role} (adjust if the goal implies otherwise): ${Object.entries(ROLES[inp.role]).map(([k,v]) => k + " " + v).join("; ")}
+
+RULES
+1. strengths: only skills the student listed, with exactly the level they gave. Never invent experience.
+2. gaps: skills the role needs where current < required (current 0 if not listed). A strength can never also be a gap. Use ids g1, g2, ... Priority high if the difference is 3+, medium if 2, low if 1.
+3. summary: third person, 70-110 words, names the student and the exact target_role string, cites only listed projects. Bullets state strengths, never gap skills as strengths.
+4. learning: exactly one entry per gap, same gap_id and skill name, sequenced by priority, all ending by week ${inp.weeks}, sized to ${inp.hours} h/week. Each has 3 concrete steps (course, project, practice) and a measurable milestone. Name well-known free resources generically (e.g. "official documentation"), no URLs.
+5. interview: pitch in first person naming the exact target_role; at least one technical question per high or medium gap (with its gap_id) plus 2 on strengths (gap_id null); 3 behavioral questions whose tips point to the student's real projects or plan milestones.
+6. Use the same skill names in every section.
+${fixes ? "\nA previous draft failed these consistency checks. Fix every one:\n- " + fixes.join("\n- ") + "\n" : ""}
+Reply with JSON only, matching this shape:
+${SCHEMA}`;
+}
+async function runAI(inp){
+  let p = await sample.json(prompt(inp), {modelTier:"default"});
+  let C = checkProfile(p, inp);
+  const bad = C.filter(c => !c.ok);
+  if (bad.length) {
+    setStatus(`Found ${bad.length} inconsistenc${bad.length>1?"ies":"y"}. Asking Claude to repair…`);
+    const p2 = await sample.json(prompt(inp, bad.map(c => c.t + ": " + c.d)), {modelTier:"default"});
+    const C2 = checkProfile(p2, inp);
+    if (C2.filter(c=>!c.ok).length <= bad.length) { p = p2; C = C2; p._repaired = true; }
+  }
+  return {p, C};
+}
+
+/* ---------- Rendering ---------- */
+const TABS = [["sum","Professional summary"],["gap","Skill-gap report"],["learn","Learning plan"],["int","Interview prep"],["con","Consistency"]];
+let cur = "sum", state = null;
+function renderTabs(){
+  const bad = state ? state.C.filter(c=>!c.ok).length : 0;
+  $("tabs").innerHTML = TABS.map(([k,t]) => `<button role="tab" type="button" data-k="${k}" aria-selected="${k===cur}">${t}${k==="con"&&state?`<span class="badge">${state.C.length-bad}/${state.C.length}</span>`:k==="gap"&&state?`<span class="badge">${state.p.gaps.length}</span>`:""}</button>`).join("");
+  document.querySelectorAll(".pane").forEach(el => el.hidden = el.dataset.k !== cur);
+}
+function render(){
+  if (!state) { $("panes").innerHTML = `<p class="empty">Fill in the form and generate a profile.</p>`; return; }
+  const {p, C} = state, sk = s => esc(s);
+  $("who").textContent = `${p.name}, ${p.target_role}`;
+  $("mode").textContent = state.mode;
+  const panes = {
+    sum: `<p class="lead"><b>${esc(p.summary.headline)}</b></p><p>${esc(p.summary.paragraph)}</p>
+      <h3>Highlights</h3><ul class="plain">${(p.summary.bullets||[]).map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
+      <h3>Strengths</h3><div class="chips">${p.strengths.map(s=>`<span class="chip">${sk(s.skill)} <b>${+s.level}</b>/5</span>`).join("")}</div>`,
+    gap: `<p>${p.gaps.length ? `${p.gaps.length} skills stand between ${esc(p.name.split(" ")[0])} and a ${esc(p.target_role)} role, ${p.gaps.filter(g=>g.priority==="high").length} of them high priority.` : "No gaps found against this role's expectations."}</p>
+      <div class="legend"><span><i></i>Current level</span><span><u></u>Level the role expects</span></div>
+      ${p.gaps.map(g=>`<div class="gap"><span class="nm">${sk(g.skill)}</span><div class="bar" role="img" aria-label="${sk(g.skill)}: ${+g.current} of 5, needs ${+g.required}"><i style="width:${+g.current*20}%"></i><u style="left:calc(${+g.required*20}% - 2px)"></u></div><span class="pri-${esc(g.priority[0])}">${esc(g.priority)}</span><span class="why">${esc(g.why)}</span></div>`).join("")}
+      <h3>Already on track</h3><div class="chips">${p.strengths.map(s=>`<span class="chip">${sk(s.skill)}</span>`).join("")||"<span class='note'>None yet</span>"}</div>`,
+    learn: `<p>${p.learning.length} focused blocks over ${esc(state.inp.weeks)} weeks at ${esc(state.inp.hours)} hours a week, highest priority first.</p>
+      ${p.learning.map(l=>`<div class="step"><div class="wk">Wk ${+l.start_week}${l.weeks>1?"–"+(+l.start_week + +l.weeks - 1):""}<small>${+l.weeks} week${l.weeks>1?"s":""}</small></div><div><div class="t">${sk(l.skill)}</div><ul class="plain">${(l.steps||[]).map(s=>`<li>${esc(s.title)}<span class="tag">${esc(s.type)}</span><div class="o">${esc(s.outcome)}</div></li>`).join("")}</ul><div class="o"><b>Milestone:</b> ${esc(l.milestone)}</div></div></div>`).join("")}`,
+    int: `<h3>Elevator pitch</h3><p class="lead">${esc(p.interview.pitch)}</p>
+      <h3>Technical questions</h3>${p.interview.technical.map(q=>`<div class="q"><div class="t">${esc(q.q)}<span class="tag">${q.gap_id?"gap":"strength"}: ${sk(q.skill)}</span></div><div class="h">${esc(q.tip)}</div></div>`).join("")}
+      <h3>Behavioural questions</h3>${p.interview.behavioral.map(q=>`<div class="q"><div class="t">${esc(q.q)}</div><div class="h">${esc(q.tip)}${q.star?` · ${esc(q.star)}`:""}</div></div>`).join("")}`,
+    con: `<div class="score">${C.filter(c=>c.ok).length}/${C.length}</div><p>checks passed across the four formats${p._repaired?", after one automatic repair":""}.</p>
+      ${C.map(c=>`<div class="check ${c.ok?"pass":"fail"}"><span class="ic">${c.ok?"✓":"✗"}</span><div><b>${esc(c.t)}</b><div class="d">${esc(c.d)}</div></div></div>`).join("")}
+      <p class="note">Every format is rendered from one shared profile, so skill names, levels and the target role come from a single source. These checks confirm it.</p>`
+  };
+  $("panes").innerHTML = TABS.map(([k]) => `<div class="pane" data-k="${k}" role="tabpanel">${panes[k]}</div>`).join("");
+  $("raw").textContent = JSON.stringify(p, null, 2);
+  renderTabs();
+}
+function toMarkdown(){
+  if (!state) return "";
+  const {p, C} = state;
+  return [`# ${p.name}: ${p.target_role}`, `## Professional summary`, `**${p.summary.headline}**`, p.summary.paragraph, ...(p.summary.bullets||[]).map(b=>"- "+b),
+    `## Skill-gap report`, ...p.gaps.map(g=>`- **${g.skill}** (${g.priority}): level ${g.current} → ${g.required}. ${g.why}`), `Strengths: ${p.strengths.map(s=>s.skill+" "+s.level+"/5").join(", ")}`,
+    `## Learning plan`, ...p.learning.map(l=>`### Weeks ${l.start_week}–${l.start_week+l.weeks-1}: ${l.skill}\n${(l.steps||[]).map(s=>`- ${s.title} (${s.type}): ${s.outcome}`).join("\n")}\n- Milestone: ${l.milestone}`),
+    `## Interview prep`, `**Pitch:** ${p.interview.pitch}`, `### Technical`, ...p.interview.technical.map(q=>`- ${q.q}\n  - Tip: ${q.tip}`), `### Behavioural`, ...p.interview.behavioral.map(q=>`- ${q.q}\n  - Tip: ${q.tip}`),
+    `## Consistency: ${C.filter(c=>c.ok).length}/${C.length} checks passed`, ...C.map(c=>`- ${c.ok?"✓":"✗"} ${c.t}: ${c.d}`)].join("\n\n");
+}
+function setStatus(t, err){ $("status").textContent = t; $("status").className = err ? "err" : ""; }
+function show(p, inp, mode, C){ state = {p, inp, mode, C: C || checkProfile(p, inp)}; render(); }
+
+/* ---------- Wiring ---------- */
+$("role").innerHTML = Object.keys(ROLES).map(r => `<option${r==="Data Analyst"?" selected":""}>${esc(r)}</option>`).join("");
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) { cur = b.dataset.k; renderTabs(); } });
+$("tabs").addEventListener("keydown", e => { if (!/Arrow(Left|Right)/.test(e.key)) return; const i = TABS.findIndex(t=>t[0]===cur); cur = TABS[(i + (e.key==="ArrowRight"?1:TABS.length-1)) % TABS.length][0]; renderTabs(); $("tabs").querySelector(`[data-k="${cur}"]`).focus(); });
+$("quick").addEventListener("click", () => { const inp = readForm(); if (!inp.skills.length) return setStatus("Add at least one skill.", true); show(offline(inp), inp, "Offline rules engine"); setStatus("Draft built offline from the role knowledge base."); });
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const inp = readForm();
+  if (!inp.skills.length) return setStatus("Add at least one skill.", true);
+  if (!sample) { show(offline(inp), inp, "Offline rules engine"); return setStatus("Claude isn't available in this view, so this draft was built offline.", true); }
+  $("ai").disabled = $("quick").disabled = true; setStatus("Claude is building the shared profile…");
+  try { const {p, C} = await runAI(inp); show(p, inp, "Generated by Claude", C); setStatus(`Done. ${C.filter(c=>c.ok).length} of ${C.length} consistency checks passed.`); }
+  catch (err) {
+    show(offline(inp), inp, "Offline rules engine");
+    setStatus(err?.code === "rate_limited" ? "Claude is busy right now. Showing an offline draft; try again in a minute." : err?.code === "not_granted" ? "Claude access wasn't granted. Showing an offline draft." : "Claude couldn't finish. Showing an offline draft instead.", true);
+    if (err?.code === "not_granted") $("ai").hidden = true;
+  } finally { $("ai").disabled = $("quick").disabled = false; }
+});
+$("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(toMarkdown()); setStatus("Copied the full profile as Markdown."); } catch { $("raw").hidden = false; $("raw").textContent = toMarkdown(); setStatus("Copy was blocked. The Markdown is shown below to select by hand.", true); } });
+$("json").addEventListener("click", () => { const r = $("raw"); r.hidden = !r.hidden; if (!r.hidden && state) r.textContent = JSON.stringify(state.p, null, 2); });
+addEventListener("claude:export", e => { if (state) e.detail.setRows("#panes", toMarkdown().split("\n\n").map(t => ({Section: t}))); });
+
+{ const inp = readForm(); show(offline(inp), inp, "Sample · offline rules engine"); }
+(window.claude?.use ? window.claude.use("sample") : Promise.resolve(null)).then(s => { sample = s; if (!s) $("ai").textContent = "Generate (offline)"; }).catch(() => {});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

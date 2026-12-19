@@ -1,0 +1,18 @@
+{
+  "name": "Aisha Khan",
+  "degree": "3rd year B.Tech, Computer Science",
+  "skills": [
+    {"skill": "Python", "level": 4},
+    {"skill": "SQL", "level": 2},
+    {"skill": "Excel", "level": 4},
+    {"skill": "Statistics", "level": 3},
+    {"skill": "Communication", "level": 4},
+    {"skill": "Git", "level": 2}
+  ],
+  "interests": "Data mining, probability, sports analytics",
+  "target_role": "Data Analyst",
+  "goal": "Land a data analyst internship next summer and grow into a data scientist role.",
+  "experience": "Built a cricket stats dashboard in Python. Teaching assistant for intro statistics.",
+  "hours_per_week": 8,
+  "weeks": 16
+}
